@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://10o6r73df1a3"]
+
+[ext_resource type="Texture2D" uid="uid://dxumnw84pjfrv" path="res://icon.svg" id="1_bo1nx"]
+[ext_resource type="Script" uid="uid://fie37rpkaeon" path="res://Scripts/Player.cs" id="2_8gbba"]
+[ext_resource type="LabelSettings" uid="uid://bk1nhq0oyjm0m" path="res://Fonts/LabelSettings/DebugText.tres" id="3_8gbba"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(469, 299)
+texture = ExtResource("1_bo1nx")
+script = ExtResource("2_8gbba")
+
+[node name="Label" type="Label" parent="Icon"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.5
+offset_top = -167.0
+offset_right = -6.5
+offset_bottom = -133.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hello!"
+label_settings = ExtResource("3_8gbba")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 21.0
+offset_right = 134.0
+offset_bottom = 55.0
+text = "Hello!"
+label_settings = ExtResource("3_8gbba")

@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bk1nhq0oyjm0m"]
+
+[ext_resource type="FontFile" uid="uid://2g3lvjwsihi3" path="res://Fonts/Courier Prime.ttf" id="1_o1ygs"]
+
+[resource]
+font = ExtResource("1_o1ygs")
+font_size = 32

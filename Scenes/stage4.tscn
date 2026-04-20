@@ -1,7 +1,11 @@
-[gd_scene load_steps=37 format=3 uid="uid://dyn7ec41gm36v"]
+[gd_scene load_steps=42 format=3 uid="uid://dyn7ec41gm36v"]
 
+[ext_resource type="Texture2D" uid="uid://xogolp07qfwh" path="res://Sprites/caption/4/4_000.png" id="1_u6idi"]
 [ext_resource type="LabelSettings" uid="uid://nv7m2vy0k6jf" path="res://Fonts/LabelSettings/Hangman.tres" id="1_xubva"]
 [ext_resource type="Script" uid="uid://dp8ecir7am8fy" path="res://Scripts/Hangman.cs" id="2_watrh"]
+[ext_resource type="Texture2D" uid="uid://vuilxh0nw5sd" path="res://Sprites/caption/4/4_001.png" id="2_xubva"]
+[ext_resource type="Texture2D" uid="uid://d0837m28ss8f3" path="res://Sprites/caption/4/4_002.png" id="3_watrh"]
+[ext_resource type="Texture2D" uid="uid://btdiorrt8o0jo" path="res://Sprites/caption/4/4_003.png" id="4_gdsif"]
 [ext_resource type="Script" uid="uid://dkt6c5k46jtc1" path="res://Scripts/ActHint.cs" id="5_hmuxg"]
 [ext_resource type="Texture2D" uid="uid://d2almdx6temgs" path="res://Sprites/keys/acthint1.png" id="6_u1v4k"]
 [ext_resource type="PackedScene" uid="uid://byot5o2nhi16f" path="res://Presets/keyhint.tscn" id="7_ida2v"]
@@ -34,6 +38,26 @@
 [ext_resource type="AudioStream" uid="uid://ptsq804bjie7" path="res://Audio/fx/pick.wav" id="37_w0xst"]
 [ext_resource type="AudioStream" uid="uid://lawxrttxw7p5" path="res://Audio/fx/compl.wav" id="38_wep3o"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_wfg48"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_u6idi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_xubva")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_watrh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gdsif")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
 [sub_resource type="Curve2D" id="Curve2D_jut3y"]
 _data = {
 "points": PackedVector2Array(291.962, 156.839, -291.962, -156.839, 3642, -181, 439.576, -26.4102, -439.576, 26.4102, 1707, -618, 426.358, -111.933, -426.358, 111.933, 738, 168, 490.205, -41.1624, -490.205, 41.1624, -576, -112, 395.414, -337.073, -395.414, 337.073, -3111, 1804)
@@ -55,6 +79,13 @@ point_count = 7
 [node name="Node2D" type="Node2D"]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="cn" type="AnimatedSprite2D" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0)
+z_index = 2000
+position = Vector2(960, 480)
+sprite_frames = SubResource("SpriteFrames_wfg48")
+autoplay = "default"
 
 [node name="ColorRectBlack" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
@@ -213,6 +244,7 @@ BarPerLevel = 2
 LevelCompleted = Array[bool]([false, false])
 LevelUnlockedLetters = Array[String](["loteng", "spmid"])
 NextScene = "uid://waopor6n8otx"
+StageEndCompanionNodePath = NodePath("../CanvasLayer/cn")
 
 [node name="DebugManager" type="Node2D" parent="."]
 script = ExtResource("30_ahp8x")

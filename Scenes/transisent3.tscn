@@ -33,12 +33,12 @@
 [ext_resource type="Texture2D" uid="uid://donvp7re354l0" path="res://Sprites/Tr3/e/e_002.png" id="29_7pip1"]
 [ext_resource type="Texture2D" uid="uid://cfw5qgc4kuu3y" path="res://Sprites/Tr3/e/e_003.png" id="30_1fbx5"]
 [ext_resource type="Script" uid="uid://c53vwyb0imv72" path="res://Scripts/TransitionManager.cs" id="31_1eqin"]
-[ext_resource type="Texture2D" uid="uid://dd3asp0q5155s" path="res://Sprites/Tr3/f/f_000.png" id="31_g2fkv"]
-[ext_resource type="Texture2D" uid="uid://5166ggc34a3a" path="res://Sprites/Tr3/f/f_001.png" id="32_8y8c5"]
+[ext_resource type="Texture2D" uid="uid://m1g7vo3hwc8j" path="res://Sprites/Tr3/f2/f2_000.png" id="31_rrhm7"]
+[ext_resource type="Texture2D" uid="uid://d1rjutkaseacn" path="res://Sprites/Tr3/f2/f2_001.png" id="32_e0hxe"]
 [ext_resource type="AudioStream" uid="uid://dougd15iq01km" path="res://Audio/bgm/stage3/musicbox.ogg" id="32_tgrw4"]
 [ext_resource type="PackedScene" uid="uid://byot5o2nhi16f" path="res://Presets/keyhint.tscn" id="33_6c47u"]
-[ext_resource type="Texture2D" uid="uid://dg0dk1setnybo" path="res://Sprites/Tr3/f/f_002.png" id="33_myfx2"]
-[ext_resource type="Texture2D" uid="uid://qpmnfgcs8woo" path="res://Sprites/Tr3/f/f_003.png" id="34_hn2hu"]
+[ext_resource type="Texture2D" uid="uid://22ymjgjg4qo5" path="res://Sprites/Tr3/f2/f2_002.png" id="33_wijik"]
+[ext_resource type="Texture2D" uid="uid://euxung8tn0b5" path="res://Sprites/Tr3/f2/f2_003.png" id="34_bl1f5"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_a6ier"]
 animations = [{
@@ -180,33 +180,33 @@ animations = [{
 "speed": 3.0
 }]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_hkq83"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_f12cw"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("31_g2fkv")
+"texture": ExtResource("31_rrhm7")
 }, {
 "duration": 1.0,
-"texture": ExtResource("32_8y8c5")
+"texture": ExtResource("32_e0hxe")
 }, {
 "duration": 1.0,
-"texture": ExtResource("33_myfx2")
+"texture": ExtResource("33_wijik")
 }, {
 "duration": 1.0,
-"texture": ExtResource("34_hn2hu")
+"texture": ExtResource("34_bl1f5")
 }],
 "loop": true,
 "name": &"default",
 "speed": 3.0
 }]
 
-[node name="Transisent1" type="Node2D"]
+[node name="Transisent2" type="Node2D"]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="CoverTop" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
@@ -214,7 +214,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="CoverBottom" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -296,7 +296,7 @@ autoplay = "default"
 [node name="c2" type="AnimatedSprite2D" parent="."]
 z_index = 1000
 position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_hkq83")
+sprite_frames = SubResource("SpriteFrames_f12cw")
 autoplay = "default"
 
 [node name="Node2D" type="Node2D" parent="c2"]
@@ -427,9 +427,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -456.25
-offset_top = 13.75
+offset_top = 20.0
 offset_right = 666.75
-offset_bottom = 63.75
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)

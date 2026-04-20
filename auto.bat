@@ -1,0 +1,12 @@
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\a.png --output-dir .\Sprites\Tr3\a
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\b.png --output-dir .\Sprites\Tr3\b
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\c.png --output-dir .\Sprites\Tr3\c
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\d.png --output-dir .\Sprites\Tr3\d
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\e.png --output-dir .\Sprites\Tr3\e
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\f.png --output-dir .\Sprites\Tr3\f
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\g.png --output-dir .\Sprites\Tr3\g
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\h.png --output-dir .\Sprites\Tr3\h
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\i.png --output-dir .\Sprites\Tr3\i
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\j.png --output-dir .\Sprites\Tr3\j
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\k.png --output-dir .\Sprites\Tr3\k
+python D:\repos\wiggly_paint_converter\wiggly_paint.py --cell-size 64 --amplitude 1 --input .\Sprites\Tr3\l.png --output-dir .\Sprites\Tr3\l

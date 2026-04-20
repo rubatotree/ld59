@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://waopor6n8otx"]
+[gd_scene load_steps=64 format=3 uid="uid://waopor6n8otx"]
 
 [ext_resource type="Texture2D" uid="uid://c7a7lxn4ym5iv" path="res://Textures/vignette.png" id="1_g21mw"]
 [ext_resource type="Texture2D" uid="uid://8enio2rnouyy" path="res://Textures/vignettesoft.png" id="2_7lhv3"]
@@ -44,8 +44,12 @@
 [ext_resource type="LabelSettings" uid="uid://nv7m2vy0k6jf" path="res://Fonts/LabelSettings/Hangman.tres" id="39_ct6ld"]
 [ext_resource type="Script" uid="uid://dp8ecir7am8fy" path="res://Scripts/Hangman.cs" id="40_p0ulb"]
 [ext_resource type="Texture2D" uid="uid://bnad5bp7mtchs" path="res://Sprites/Tr3/h/h_000.png" id="41_h8d1j"]
+[ext_resource type="Texture2D" uid="uid://t3y11hghqcaj" path="res://Sprites/Tr3/f3/f3_000.png" id="41_o8i24"]
 [ext_resource type="Texture2D" uid="uid://2b3trxw1ixkb" path="res://Sprites/Tr3/h/h_001.png" id="42_hbvbp"]
+[ext_resource type="Texture2D" uid="uid://cu18vetv37dcq" path="res://Sprites/Tr3/f3/f3_001.png" id="42_tfaxx"]
+[ext_resource type="Texture2D" uid="uid://sln3hgn5cgyi" path="res://Sprites/Tr3/f3/f3_002.png" id="43_2xyqx"]
 [ext_resource type="Texture2D" uid="uid://q313jkl62ftg" path="res://Sprites/Tr3/h/h_002.png" id="43_fl4mf"]
+[ext_resource type="Texture2D" uid="uid://btfm72wogycve" path="res://Sprites/Tr3/f3/f3_003.png" id="44_khqoh"]
 [ext_resource type="Texture2D" uid="uid://ujwjmlhqryhl" path="res://Sprites/Tr3/h/h_003.png" id="44_wlvco"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_a6ier"]
@@ -228,6 +232,46 @@ animations = [{
 "speed": 3.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_o8i24"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_rsjbp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ltkrf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_hfa5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_16rgv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8m0aj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_o8i24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_tfaxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_2xyqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_khqoh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_1xwey"]
 animations = [{
 "frames": [{
@@ -254,7 +298,7 @@ animations = [{
 
 [node name="CoverTop" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
@@ -262,7 +306,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="CoverBottom" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -480,9 +524,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -456.25
-offset_top = 13.75
+offset_top = 20.0
 offset_right = 666.75
-offset_bottom = 63.75
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -639,9 +683,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -456.25
-offset_top = 13.75
+offset_top = 20.0
 offset_right = 666.75
-offset_bottom = 63.75
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -799,9 +843,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -456.25
-offset_top = 13.75
+offset_top = 20.0
 offset_right = 666.75
-offset_bottom = 63.75
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -824,7 +868,7 @@ metadata/_edit_use_anchors_ = true
 [node name="c7" type="AnimatedSprite2D" parent="."]
 z_index = 1000
 position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
+sprite_frames = SubResource("SpriteFrames_o8i24")
 autoplay = "default"
 
 [node name="Node2D" type="Node2D" parent="c7"]
@@ -959,9 +1003,169 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -456.25
-offset_top = 13.75
+offset_top = 20.0
 offset_right = 666.75
-offset_bottom = 63.75
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "We will meet again in the transmission."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="c9" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_8m0aj")
+autoplay = "default"
+
+[node name="Node2D" type="Node2D" parent="c9"]
+position = Vector2(-212, 17)
+scale = Vector2(0.8, 0.8)
+
+[node name="Hangman" type="Label" parent="c9/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.75
+offset_top = -212.5
+offset_right = 113.25
+offset_bottom = -162.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "To my dearest daughter,"
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman2" type="Label" parent="c9/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -527.0
+offset_top = -152.5
+offset_right = 970.0
+offset_bottom = -102.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "If you are reading this, you’ve found the frequency."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman3" type="Label" parent="c9/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.25
+offset_top = -95.0
+offset_right = 1479.75
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Don't worry about me; I am lost in the gap between time and stardust."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman4" type="Label" parent="c9/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -37.5
+offset_right = 1529.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Keep calling out into the deep—your signal is my only coordinate home."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman5" type="Label" parent="c9/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.25
+offset_top = 20.0
+offset_right = 666.75
+offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -996,8 +1200,8 @@ frame_progress = 0.95041
 
 [node name="TransitionManager" type="Node2D" parent="."]
 script = ExtResource("31_f47j3")
-SequenceNodePaths = Array[NodePath]([NodePath("../a"), NodePath("../a2"), NodePath("../b"), NodePath("../b2"), NodePath("../c"), NodePath("../c3"), NodePath("../c2"), NodePath("../c4"), NodePath("../c5"), NodePath("../c7"), NodePath("../c8"), NodePath("../c6")])
-SequenceHoldSeconds = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0])
+SequenceNodePaths = Array[NodePath]([NodePath("../a"), NodePath("../a2"), NodePath("../b"), NodePath("../b2"), NodePath("../c"), NodePath("../c3"), NodePath("../c2"), NodePath("../c4"), NodePath("../c5"), NodePath("../c7"), NodePath("../c9"), NodePath("../c8"), NodePath("../c6")])
+SequenceHoldSeconds = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.5, 1.5, 1.5, 0.0, 0.0, 0.0])
 Bgm = ExtResource("32_g21mw")
 
 [node name="KeyHint" parent="." instance=ExtResource("33_1sp0f")]

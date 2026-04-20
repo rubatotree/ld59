@@ -90,6 +90,12 @@ public partial class StageManager : Node2D
 	[Export(PropertyHint.Range, "0.01,16,0.01")]
 	public float HangmanMoveToCenterSeconds = 3.0f;
 
+	[Export]
+	public NodePath StageEndCompanionNodePath = "";
+
+	[Export(PropertyHint.Range, "0.01,16,0.01")]
+	public float StageEndCompanionFadeInSeconds = 0.6f;
+
 	[Export(PropertyHint.Range, "0,16,0.01")]
 	public float StageEndHoldSeconds = 2.0f;
 
@@ -107,6 +113,7 @@ public partial class StageManager : Node2D
 	private AudioManager _audioManager;
 	private Player _player;
 	private Hangman _hangman;
+	private Node2D _stageEndCompanionNode;
 	private ColorRect _colorRectBlack;
 	private CanvasModulate _canvasModulate;
 	private CameraManager _cameraManager;
@@ -152,6 +159,7 @@ public partial class StageManager : Node2D
 		BgmBusMixFadeSeconds = Mathf.Max(0.01f, BgmBusMixFadeSeconds);
 		BlackoutFadeSeconds = Mathf.Max(0.01f, BlackoutFadeSeconds);
 		HangmanMoveToCenterSeconds = Mathf.Max(0.01f, HangmanMoveToCenterSeconds);
+		StageEndCompanionFadeInSeconds = Mathf.Max(0.01f, StageEndCompanionFadeInSeconds);
 		StageEndHoldSeconds = Mathf.Max(0.0f, StageEndHoldSeconds);
 		HangmanFadeOutSeconds = Mathf.Max(0.01f, HangmanFadeOutSeconds);
 		EnsureLevelCompletedShape();
@@ -199,6 +207,7 @@ public partial class StageManager : Node2D
 		BgmBusMixFadeSeconds = Mathf.Max(0.01f, BgmBusMixFadeSeconds);
 		BlackoutFadeSeconds = Mathf.Max(0.01f, BlackoutFadeSeconds);
 		HangmanMoveToCenterSeconds = Mathf.Max(0.01f, HangmanMoveToCenterSeconds);
+		StageEndCompanionFadeInSeconds = Mathf.Max(0.01f, StageEndCompanionFadeInSeconds);
 		StageEndHoldSeconds = Mathf.Max(0.0f, StageEndHoldSeconds);
 		HangmanFadeOutSeconds = Mathf.Max(0.01f, HangmanFadeOutSeconds);
 		LoopSyncToleranceSeconds = Mathf.Max(0.0f, LoopSyncToleranceSeconds);
@@ -333,18 +342,21 @@ public partial class StageManager : Node2D
 			_hangman.EnableStageTransitionAlphaOverride(Mathf.Clamp(_hangman.RuntimeAlpha, 0.0f, 1.0f));
 		}
 
+		SetCanvasItemAlpha(_stageEndCompanionNode, 0.0f);
+
 		Task blackoutTask = FadeBlackOverlayToAsync(1.0f, BlackoutFadeSeconds);
 		Task hangmanShowTask = FadeHangmanAlphaToAsync(1.0f, BlackoutFadeSeconds);
 		await Task.WhenAll(blackoutTask, hangmanShowTask);
 
 		await MoveHangmanToScreenCenterAsync(HangmanMoveToCenterSeconds);
+		await FadeStageEndCompanionAlphaToAsync(1.0f, StageEndCompanionFadeInSeconds);
 
 		if (StageEndHoldSeconds > 0.0f)
 		{
 			await ToSignal(GetTree().CreateTimer(StageEndHoldSeconds), SceneTreeTimer.SignalName.Timeout);
 		}
 
-		await FadeHangmanAlphaToAsync(0.0f, HangmanFadeOutSeconds);
+		await FadeHangmanAndCompanionAlphaToAsync(0.0f, HangmanFadeOutSeconds);
 		await bgmFadeOutTask;
 		EmitSignal(SignalName.StageEndCompleted);
 		ChangeToNextScene();
@@ -365,6 +377,11 @@ public partial class StageManager : Node2D
 		if (_cameraManager == null || !GodotObject.IsInstanceValid(_cameraManager))
 		{
 			_cameraManager = GetNodeOrNull<CameraManager>(CameraManagerPath);
+		}
+
+		if (_stageEndCompanionNode == null || !GodotObject.IsInstanceValid(_stageEndCompanionNode))
+		{
+			_stageEndCompanionNode = GetNodeOrNull<Node2D>(StageEndCompanionNodePath);
 		}
 
 		if (_audioManager == null || !GodotObject.IsInstanceValid(_audioManager))
@@ -476,6 +493,73 @@ public partial class StageManager : Node2D
 			Mathf.Clamp(targetAlpha, 0.0f, 1.0f),
 			durationSeconds,
 			value => _hangman.SetStageTransitionAlpha(value));
+	}
+
+	private float GetCanvasItemAlpha(CanvasItem item)
+	{
+		if (item == null)
+		{
+			return 0.0f;
+		}
+
+		return Mathf.Clamp(item.Modulate.A, 0.0f, 1.0f);
+	}
+
+	private void SetCanvasItemAlpha(CanvasItem item, float alpha)
+	{
+		if (item == null)
+		{
+			return;
+		}
+
+		Color modulate = item.Modulate;
+		modulate.A = Mathf.Clamp(alpha, 0.0f, 1.0f);
+		item.Modulate = modulate;
+	}
+
+	private async Task FadeStageEndCompanionAlphaToAsync(float targetAlpha, float durationSeconds)
+	{
+		if (_stageEndCompanionNode == null)
+		{
+			return;
+		}
+
+		await LerpAsync(
+			GetCanvasItemAlpha(_stageEndCompanionNode),
+			Mathf.Clamp(targetAlpha, 0.0f, 1.0f),
+			durationSeconds,
+			value => SetCanvasItemAlpha(_stageEndCompanionNode, value));
+	}
+
+	private async Task FadeHangmanAndCompanionAlphaToAsync(float targetAlpha, float durationSeconds)
+	{
+		bool hasHangman = _hangman != null;
+		bool hasCompanion = _stageEndCompanionNode != null;
+		if (!hasHangman && !hasCompanion)
+		{
+			return;
+		}
+
+		float clampedTarget = Mathf.Clamp(targetAlpha, 0.0f, 1.0f);
+		float hangmanStart = hasHangman
+			? Mathf.Clamp(_hangman.StageTransitionAlpha, 0.0f, 1.0f)
+			: clampedTarget;
+		float companionStart = hasCompanion
+			? GetCanvasItemAlpha(_stageEndCompanionNode)
+			: clampedTarget;
+
+		await LerpAsync(0.0f, 1.0f, durationSeconds, t =>
+		{
+			if (hasHangman)
+			{
+				_hangman.SetStageTransitionAlpha(Mathf.Lerp(hangmanStart, clampedTarget, t));
+			}
+
+			if (hasCompanion)
+			{
+				SetCanvasItemAlpha(_stageEndCompanionNode, Mathf.Lerp(companionStart, clampedTarget, t));
+			}
+		});
 	}
 
 	private async Task MoveHangmanToScreenCenterAsync(float durationSeconds)

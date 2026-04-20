@@ -20,10 +20,10 @@
 [ext_resource type="Texture2D" uid="uid://26c3thg6ld4d" path="res://Sprites/Tr1/b/b_001.png" id="16_rbg0m"]
 [ext_resource type="Texture2D" uid="uid://cxhs10wrjp3jy" path="res://Sprites/Tr1/b/b_002.png" id="17_7ttho"]
 [ext_resource type="Texture2D" uid="uid://bgpc2p1dbsjqq" path="res://Sprites/Tr1/b/b_003.png" id="18_lucfm"]
-[ext_resource type="Texture2D" uid="uid://xo8nikdx0e7x" path="res://Sprites/Tr1/c_000.png" id="19_o7xoy"]
-[ext_resource type="Texture2D" uid="uid://ba7ms8ev65lue" path="res://Sprites/Tr1/c_001.png" id="20_rr6s5"]
-[ext_resource type="Texture2D" uid="uid://bmuyce0m0bune" path="res://Sprites/Tr1/c_002.png" id="21_xwpi8"]
-[ext_resource type="Texture2D" uid="uid://bkqv1tirk7u4v" path="res://Sprites/Tr1/c_003.png" id="22_4omsj"]
+[ext_resource type="Texture2D" uid="uid://deyc6sttxno6t" path="res://Sprites/Tr1/c_000.png" id="19_o7xoy"]
+[ext_resource type="Texture2D" uid="uid://dt3lcwqomn08i" path="res://Sprites/Tr1/c_001.png" id="20_rr6s5"]
+[ext_resource type="Texture2D" uid="uid://b042dl8g27ydf" path="res://Sprites/Tr1/c_002.png" id="21_xwpi8"]
+[ext_resource type="Texture2D" uid="uid://cf2dr23j7g317" path="res://Sprites/Tr1/c_003.png" id="22_4omsj"]
 [ext_resource type="Texture2D" uid="uid://64canohiivij" path="res://Sprites/Tr1/d/d_000.png" id="23_tcokx"]
 [ext_resource type="Texture2D" uid="uid://mw06mid06dkc" path="res://Sprites/Tr1/d/d_001.png" id="24_c5gqs"]
 [ext_resource type="Texture2D" uid="uid://c16s300i2e4fm" path="res://Sprites/Tr1/d/d_002.png" id="25_5bf4w"]
@@ -156,7 +156,7 @@ animations = [{
 
 [node name="CoverTop" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
@@ -164,7 +164,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="CoverBottom" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0

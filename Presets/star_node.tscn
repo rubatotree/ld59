@@ -1,0 +1,152 @@
+[gd_scene load_steps=20 format=3 uid="uid://dt2flyia55qv2"]
+
+[ext_resource type="Script" uid="uid://s46dh4y8y8es" path="res://Scripts/StarNode.cs" id="1_7rh27"]
+[ext_resource type="Texture2D" uid="uid://chxcrmh3giu7r" path="res://Sprites/star.png" id="2_uflq7"]
+[ext_resource type="Script" uid="uid://cton83bvm264c" path="res://Scripts/Orbit.cs" id="3_fw6x5"]
+[ext_resource type="Script" uid="uid://jno5jddbih1u" path="res://Scripts/WigglyPaintEffect.cs" id="3_w4ibr"]
+[ext_resource type="Texture2D" uid="uid://c5y8q4qifwxs" path="res://Sprites/keys/planet.png" id="4_5m13i"]
+[ext_resource type="Texture2D" uid="uid://c2uxf4tg3jhoi" path="res://Sprites/GeometricParticles/0f.png" id="5_7eglt"]
+[ext_resource type="Texture2D" uid="uid://bq60f8yp0nf6e" path="res://Textures/light.tres" id="6_5m13i"]
+[ext_resource type="Texture2D" uid="uid://cesx8lrqu38kn" path="res://Sprites/GeometricParticles/3.png" id="7_w4ibr"]
+[ext_resource type="Texture2D" uid="uid://cjgvsqmnob8tm" path="res://Sprites/GeometricParticles/4.png" id="8_2378a"]
+[ext_resource type="Texture2D" uid="uid://d0y57dth3po72" path="res://Sprites/starback_wiggly/starback_000.png" id="9_7eglt"]
+[ext_resource type="Texture2D" uid="uid://b54htm3a6a5i0" path="res://Sprites/starback_wiggly/starback_001.png" id="10_5m13i"]
+[ext_resource type="Texture2D" uid="uid://cxtmx6b1nnypg" path="res://Sprites/starback_wiggly/starback_002.png" id="11_w4ibr"]
+[ext_resource type="Texture2D" uid="uid://diewwalalpowe" path="res://Sprites/starback_wiggly/starback_003.png" id="12_2378a"]
+[ext_resource type="Script" uid="uid://didwpp77rl4ej" path="res://BeatSprite.cs" id="13_5m13i"]
+
+[sub_resource type="Curve" id="Curve_k2e45"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_536cc"]
+curve = SubResource("Curve_k2e45")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_aqgau"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 350.0
+emission_ring_inner_radius = 300.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.07288e-05
+angle_max = 360.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.04
+scale_max = 0.06
+alpha_curve = SubResource("CurveTexture_536cc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k2e45"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 400.0
+emission_ring_inner_radius = 300.0
+emission_ring_cone_angle = 90.0
+angle_min = 1.07288e-05
+angle_max = 360.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.04
+scale_max = 0.06
+alpha_curve = SubResource("CurveTexture_536cc")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lja3t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_7eglt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5m13i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w4ibr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_2378a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="StarNode" type="Node2D"]
+script = ExtResource("1_7rh27")
+OrbitRotateSpeed = 0.5
+PlanetRotateSpeed = 6.0
+ActionABeats = Array[float]([2.0])
+CompleteOrbitParticleRotateSpeed = 30.0
+CompleteOrbitParticleRandomOffsetRange = 10.0
+PlayerAttachRadius = 350.0
+PlayerAttachMaxRadius = 400.0
+PlayerAttachSpeed = 20.0
+PlayerAttachOrbitColor = Color(0.485703, 0.485704, 0.485703, 1)
+AttachOrbitRadiusStartScale = 0.95
+PlayerAttachOrbitRadiusOffset = 5.0
+
+[node name="Star" type="Node2D" parent="."]
+scale = Vector2(0.5, 0.5)
+
+[node name="StarSpr" type="Sprite2D" parent="Star"]
+texture = ExtResource("2_uflq7")
+script = ExtResource("3_w4ibr")
+TargetPath = NodePath(".")
+AmplitudePx = 2.0
+
+[node name="Orbit" type="Node2D" parent="."]
+script = ExtResource("3_fw6x5")
+CompletedRadius = 235.0
+CompletedLineWidth = 2.0
+NormalColor = Color(1, 1, 1, 0.745098)
+
+[node name="OrbitPly" type="Line2D" parent="Orbit"]
+z_index = -5
+points = PackedVector2Array(0, -200, 200, 0, 0, 200, -200, 0)
+closed = true
+width = 2.0
+
+[node name="Planet" type="Sprite2D" parent="Orbit"]
+z_index = 8
+position = Vector2(52, -182)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("4_5m13i")
+
+[node name="PointLight2D" type="PointLight2D" parent="Orbit/Planet"]
+energy = 0.6
+texture = ExtResource("6_5m13i")
+texture_scale = 3.0
+
+[node name="Mark" type="Sprite2D" parent="Orbit"]
+position = Vector2(7.62939e-06, -199)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("5_7eglt")
+
+[node name="CompleteOrbit" type="Node2D" parent="."]
+
+[node name="PointLight2D" type="PointLight2D" parent="CompleteOrbit"]
+energy = 0.6
+texture = ExtResource("6_5m13i")
+texture_scale = 2.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="CompleteOrbit"]
+amount = 20
+texture = ExtResource("7_w4ibr")
+lifetime = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_aqgau")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="CompleteOrbit"]
+amount = 20
+texture = ExtResource("8_2378a")
+lifetime = 2.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_k2e45")
+
+[node name="StarBack" type="AnimatedSprite2D" parent="CompleteOrbit"]
+z_index = -100
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_lja3t")
+frame_progress = 0.412961
+script = ExtResource("13_5m13i")

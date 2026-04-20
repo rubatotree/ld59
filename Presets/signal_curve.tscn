@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://br2bpi1o0npid"]
+
+[ext_resource type="Script" uid="uid://cbri5mj3ppc4u" path="res://Scripts/SignalCurve.cs" id="1_v8bka"]
+
+[sub_resource type="Curve2D" id="Curve2D_hpc6h"]
+_data = {
+"points": PackedVector2Array(103.568, -307.253, -103.568, 307.253, 3223, 45, 417.436, -187.234, -417.436, 187.234, 2460, 874, 189.875, 107.021, -189.875, -107.021, 1641, 819, 223.924, 172.68, -223.924, -172.68, 1151, 77, 255.425, -50.1608, -255.425, 50.1608, 316, -127, 167.2, -195.067, -167.2, 195.067, -435, 462, 235.687, 24.244, -235.687, -24.244, -1558, 937, 245.741, 310.521, -245.741, -310.521, -2933, 465)
+}
+point_count = 8
+
+[node name="SignalCurve" type="Path2D"]
+z_index = -10
+curve = SubResource("Curve2D_hpc6h")
+script = ExtResource("1_v8bka")
+ParallaxOffsetStrength = 0.1
+WaveLength = 302.8
+WaveSpeed = 5.295
+LowFrequencyAmplitudeScale = 2.0
+WhiteNoiseAmplitude = 75.15
+WhiteNoiseSharpness = 2.769
+WhiteNoiseLayer3WavelengthScale = 0.5
+WhiteNoiseLayer4Weight = 0.5

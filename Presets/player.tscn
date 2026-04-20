@@ -1,0 +1,147 @@
+[gd_scene load_steps=17 format=3 uid="uid://6ruvfu7g72ce"]
+
+[ext_resource type="Script" uid="uid://fie37rpkaeon" path="res://Scripts/Player.cs" id="1_njqtd"]
+[ext_resource type="Texture2D" uid="uid://dxgnagpcaky57" path="res://Sprites/rocket_wiggly/rocket_000.png" id="2_thyf1"]
+[ext_resource type="Texture2D" uid="uid://b7mm518e6s0jp" path="res://Sprites/rocket_wiggly/rocket_001.png" id="3_k5oul"]
+[ext_resource type="Texture2D" uid="uid://cluwuijxo7rws" path="res://Sprites/rocket_wiggly/rocket_002.png" id="4_c3373"]
+[ext_resource type="Texture2D" uid="uid://cif0mptlibkq8" path="res://Sprites/rocket_wiggly/rocket_003.png" id="5_vnv5g"]
+[ext_resource type="Script" uid="uid://didwpp77rl4ej" path="res://BeatSprite.cs" id="6_nsvnu"]
+[ext_resource type="Texture2D" uid="uid://cesx8lrqu38kn" path="res://Sprites/GeometricParticles/3.png" id="7_21ndj"]
+[ext_resource type="Texture2D" uid="uid://bojbt30odhfw3" path="res://Sprites/GeometricParticles/4b.png" id="8_3r8vb"]
+[ext_resource type="Texture2D" uid="uid://cnn53r000hsvh" path="res://Sprites/GeometricParticles/0.png" id="9_l005p"]
+[ext_resource type="Texture2D" uid="uid://bq60f8yp0nf6e" path="res://Textures/light.tres" id="10_155yb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7k868"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_thyf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k5oul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_c3373")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_vnv5g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_neg2b"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.764378, 0.866071), -0.746768, -0.746768, 0, 0, Vector2(1, 0), -2.92187, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_r33sp"]
+curve = SubResource("Curve_neg2b")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r33sp"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 60, 1)
+angle_min = 1.07288e-05
+angle_max = 360.0
+direction = Vector3(-1, 0, 0)
+spread = 15.211
+initial_velocity_max = 167.04
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 62.14
+linear_accel_max = 100.0
+scale_min = 0.02
+scale_max = 0.04
+alpha_curve = SubResource("CurveTexture_r33sp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hdf80"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(1, 60, 1)
+angle_min = 1.07288e-05
+angle_max = 360.0
+direction = Vector3(-1, 0, 0)
+spread = 15.211
+initial_velocity_max = 167.04
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = 48.87
+linear_accel_max = 67.6
+scale_min = 0.02
+scale_max = 0.04
+color = Color(1, 1, 1, 0.545098)
+alpha_curve = SubResource("CurveTexture_r33sp")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jwpg7"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+angle_min = 1.07288e-05
+angle_max = 360.0
+direction = Vector3(-1, 0, 0)
+spread = 15.211
+initial_velocity_max = 167.04
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+gravity = Vector3(0, 0, 0)
+linear_accel_min = -2.23517e-06
+linear_accel_max = 82.85
+scale_min = 0.01
+scale_max = 0.02
+color = Color(1, 1, 1, 0.545098)
+alpha_curve = SubResource("CurveTexture_r33sp")
+
+[node name="Player" type="Node2D"]
+z_index = 10
+script = ExtResource("1_njqtd")
+Speed = 250.0
+Acceleration = 696.3
+Deceleration = 80.0
+AttachInputInfluence = 0.677
+AttachPullStrength = 1.66
+AttachBlendSpeed = 8.75
+FacingLerpSpeed = 2.3
+FacingMaxTurnSpeedDegrees = 234.2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.35, 0.35)
+sprite_frames = SubResource("SpriteFrames_7k868")
+offset = Vector2(-100, 0)
+script = ExtResource("6_nsvnu")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="AnimatedSprite2D"]
+position = Vector2(-280, -3.33333)
+amount = 16
+texture = ExtResource("7_21ndj")
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_r33sp")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="AnimatedSprite2D"]
+position = Vector2(-280, -3.33333)
+amount = 16
+texture = ExtResource("8_3r8vb")
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_hdf80")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="AnimatedSprite2D"]
+position = Vector2(-176.667, -89.9999)
+rotation = 0.236602
+texture = ExtResource("9_l005p")
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_jwpg7")
+
+[node name="GPUParticles2D4" type="GPUParticles2D" parent="AnimatedSprite2D"]
+position = Vector2(-176.667, 90)
+rotation = -0.237365
+texture = ExtResource("9_l005p")
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_jwpg7")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+scale = Vector2(1.5, 1.5)
+energy = 0.6
+texture = ExtResource("10_155yb")

@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3 uid="uid://1q3f1bxgxhcp"]
+
+[ext_resource type="Texture2D" uid="uid://xwsy047ubqx1" path="res://Sprites/Tr0/b/b_000.png" id="1_37ot1"]
+[ext_resource type="Texture2D" uid="uid://c6lyvlpk4olig" path="res://Sprites/Tr0/b/b_001.png" id="2_1h2um"]
+[ext_resource type="Texture2D" uid="uid://cvgakxuhor0yw" path="res://Sprites/Tr0/b/b_002.png" id="3_50d5a"]
+[ext_resource type="Texture2D" uid="uid://760dbt1ccycw" path="res://Sprites/Tr0/b/b_003.png" id="4_kq2c1"]
+[ext_resource type="Script" uid="uid://c53vwyb0imv72" path="res://Scripts/TransitionManager.cs" id="27_uev13"]
+[ext_resource type="PackedScene" uid="uid://byot5o2nhi16f" path="res://Presets/keyhint.tscn" id="29_og0gj"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pg76r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_37ot1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1h2um")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_50d5a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kq2c1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Transisent1" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="a" type="AnimatedSprite2D" parent="CanvasLayer"]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_pg76r")
+autoplay = "default"
+
+[node name="ColorRectBlack" type="ColorRect" parent="CanvasLayer"]
+visible = false
+z_index = 1000
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRectBlack2" type="ColorRect" parent="CanvasLayer"]
+z_index = -4096
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TransitionManager" type="Node2D" parent="."]
+script = ExtResource("27_uev13")
+SequenceNodePaths = Array[NodePath]([NodePath("../CanvasLayer/a")])
+SequenceHoldSeconds = Array[float]([3.0])
+NextScene = "Scenes/stage1.tscn"
+
+[node name="KeyHint" parent="." instance=ExtResource("29_og0gj")]
+modulate = Color(0, 0, 0, 0)
+position = Vector2(1723, 826)
+scale = Vector2(0.7, 0.7)

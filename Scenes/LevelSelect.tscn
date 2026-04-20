@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://baera1yp3tu75"]
+
+[ext_resource type="FontFile" uid="uid://bhmo0ljrkwly4" path="res://Fonts/Caveat-Regular.ttf" id="1_chbko"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fo23m"]
+font = ExtResource("1_chbko")
+font_size = 32
+
+[node name="LevelSelect" type="Node2D"]
+
+[node name="Label0" type="Label" parent="."]
+offset_left = 124.0
+offset_top = 64.0
+offset_right = 343.0
+offset_bottom = 149.0
+text = "Settings"
+label_settings = SubResource("LabelSettings_fo23m")
+horizontal_alignment = 2
+
+[node name="Label1" type="Label" parent="."]
+offset_left = 528.0
+offset_top = 180.0
+offset_right = 747.0
+offset_bottom = 265.0
+text = "April 19, Friday
+\"Anyone here...?\""
+label_settings = SubResource("LabelSettings_fo23m")
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 117.0
+offset_top = 300.0
+offset_right = 368.0
+offset_bottom = 385.0
+text = "April 20, Saturday
+\"We are here, looking at each other.\""
+label_settings = SubResource("LabelSettings_fo23m")
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 610.0
+offset_top = 446.0
+offset_right = 861.0
+offset_bottom = 531.0
+text = "April 21, Sunday
+\"Light is far away, never fading.\""
+label_settings = SubResource("LabelSettings_fo23m")
+
+[node name="Label4" type="Label" parent="."]
+offset_left = 288.0
+offset_top = 623.0
+offset_right = 612.0
+offset_bottom = 708.0
+text = "April 22, Monday
+\"Don't stop, I'm still listening.\""
+label_settings = SubResource("LabelSettings_fo23m")

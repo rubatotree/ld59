@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://byot5o2nhi16f"]
+
+[ext_resource type="Texture2D" uid="uid://cdo2pjgbbre7s" path="res://Sprites/keys/a.png" id="1_47fw0"]
+[ext_resource type="Script" uid="uid://81ebu7wn1166" path="res://KeyHint.cs" id="2_ar5ep"]
+
+[node name="A" type="Sprite2D"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_47fw0")
+script = ExtResource("2_ar5ep")

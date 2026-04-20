@@ -1,0 +1,1006 @@
+[gd_scene load_steps=58 format=3 uid="uid://waopor6n8otx"]
+
+[ext_resource type="Texture2D" uid="uid://c7a7lxn4ym5iv" path="res://Textures/vignette.png" id="1_g21mw"]
+[ext_resource type="Texture2D" uid="uid://8enio2rnouyy" path="res://Textures/vignettesoft.png" id="2_7lhv3"]
+[ext_resource type="Texture2D" uid="uid://dn6ndjb8qnqp" path="res://Sprites/bg_wiggly/bg_000.png" id="3_xmyeo"]
+[ext_resource type="Texture2D" uid="uid://dsu5h2860evqe" path="res://Sprites/bg_wiggly/bg_001.png" id="4_as5k5"]
+[ext_resource type="Texture2D" uid="uid://ubmvex2p224e" path="res://Sprites/bg_wiggly/bg_002.png" id="5_p20t5"]
+[ext_resource type="Texture2D" uid="uid://klo8herj2bvq" path="res://Sprites/bg_wiggly/bg_003.png" id="6_bwh4p"]
+[ext_resource type="Texture2D" uid="uid://bx28c4fdnvx2x" path="res://Sprites/handdrawvignette/handdraw_vignette-1.png" id="7_nqnwh"]
+[ext_resource type="Texture2D" uid="uid://4sl0fk8kv2r8" path="res://Sprites/handdrawvignette/handdraw_vignette-2.png" id="8_wkwgh"]
+[ext_resource type="Texture2D" uid="uid://davapqt6yrw3m" path="res://Sprites/handdrawvignette/handdraw_vignette-3.png" id="9_2jyqk"]
+[ext_resource type="Texture2D" uid="uid://dhvstjpyiplnr" path="res://Sprites/handdrawvignette/handdraw_vignette-4.png" id="10_2c3ao"]
+[ext_resource type="Texture2D" uid="uid://bfvy3euf0x8rs" path="res://Sprites/Tr1/a/a_000.png" id="11_2jkrb"]
+[ext_resource type="Texture2D" uid="uid://bs0w11vwcv81h" path="res://Sprites/Tr1/a/a_001.png" id="12_31p71"]
+[ext_resource type="Texture2D" uid="uid://bkj203cug8ot" path="res://Sprites/Tr1/a/a_002.png" id="13_1oa3c"]
+[ext_resource type="Texture2D" uid="uid://nys8g10vs3jb" path="res://Sprites/Tr1/a/a_003.png" id="14_h8je6"]
+[ext_resource type="Texture2D" uid="uid://i6rn8cbm6qyw" path="res://Sprites/Tr1/b/b_000.png" id="15_o8i24"]
+[ext_resource type="Texture2D" uid="uid://26c3thg6ld4d" path="res://Sprites/Tr1/b/b_001.png" id="16_tfaxx"]
+[ext_resource type="Texture2D" uid="uid://cxhs10wrjp3jy" path="res://Sprites/Tr1/b/b_002.png" id="17_2xyqx"]
+[ext_resource type="Texture2D" uid="uid://bgpc2p1dbsjqq" path="res://Sprites/Tr1/b/b_003.png" id="18_khqoh"]
+[ext_resource type="Texture2D" uid="uid://bnl33lk8b7grm" path="res://Sprites/Tr3/j/j_000.png" id="19_8m0aj"]
+[ext_resource type="Texture2D" uid="uid://coeyy1aqs1cvl" path="res://Sprites/Tr3/j/j_001.png" id="20_3upsa"]
+[ext_resource type="Texture2D" uid="uid://5rsnvoo3lgx2" path="res://Sprites/Tr3/j/j_002.png" id="21_4iqay"]
+[ext_resource type="Texture2D" uid="uid://b2tqal5threlj" path="res://Sprites/Tr3/j/j_003.png" id="22_rknwm"]
+[ext_resource type="Texture2D" uid="uid://c26cek8u5s23m" path="res://Sprites/Tr3/k/k_000.png" id="23_nocf1"]
+[ext_resource type="Texture2D" uid="uid://de63kxy6uuoia" path="res://Sprites/Tr3/k/k_001.png" id="24_d6unr"]
+[ext_resource type="Texture2D" uid="uid://b4duinl3yxauv" path="res://Sprites/Tr3/k/k_002.png" id="25_f4e4b"]
+[ext_resource type="Texture2D" uid="uid://cn5k4dj7vg7gi" path="res://Sprites/Tr3/k/k_003.png" id="26_lklh2"]
+[ext_resource type="Texture2D" uid="uid://cikaqrqgtbhbt" path="res://Sprites/Tr3/l/l_000.png" id="27_f47j3"]
+[ext_resource type="Texture2D" uid="uid://cyvr2hwxjgnxg" path="res://Sprites/Tr3/l/l_001.png" id="28_wqbl6"]
+[ext_resource type="Texture2D" uid="uid://dy4tpp7f1u4v3" path="res://Sprites/Tr3/l/l_002.png" id="29_1sp0f"]
+[ext_resource type="Texture2D" uid="uid://bbe3entf8k8pu" path="res://Sprites/Tr3/l/l_003.png" id="30_gt2kr"]
+[ext_resource type="Script" uid="uid://c53vwyb0imv72" path="res://Scripts/TransitionManager.cs" id="31_f47j3"]
+[ext_resource type="Texture2D" uid="uid://pk8h1px724ik" path="res://Sprites/Tr3/g/g_000.png" id="31_ja6na"]
+[ext_resource type="Texture2D" uid="uid://dchb8lyk0xavv" path="res://Sprites/Tr3/g/g_001.png" id="32_f5d8c"]
+[ext_resource type="AudioStream" uid="uid://b0y5i1xpr0hx" path="res://Audio/bgm/stage4/musicbox.ogg" id="32_g21mw"]
+[ext_resource type="PackedScene" uid="uid://byot5o2nhi16f" path="res://Presets/keyhint.tscn" id="33_1sp0f"]
+[ext_resource type="Texture2D" uid="uid://bwq7cmpylc2gb" path="res://Sprites/Tr3/g/g_002.png" id="33_pis7p"]
+[ext_resource type="Texture2D" uid="uid://trsg8e3qt6pw" path="res://Sprites/Tr3/g/g_003.png" id="34_lvty6"]
+[ext_resource type="Texture2D" uid="uid://dd3asp0q5155s" path="res://Sprites/Tr3/f/f_000.png" id="35_rsjbp"]
+[ext_resource type="Texture2D" uid="uid://5166ggc34a3a" path="res://Sprites/Tr3/f/f_001.png" id="36_ltkrf"]
+[ext_resource type="Texture2D" uid="uid://dg0dk1setnybo" path="res://Sprites/Tr3/f/f_002.png" id="37_hfa5n"]
+[ext_resource type="Texture2D" uid="uid://qpmnfgcs8woo" path="res://Sprites/Tr3/f/f_003.png" id="38_16rgv"]
+[ext_resource type="LabelSettings" uid="uid://nv7m2vy0k6jf" path="res://Fonts/LabelSettings/Hangman.tres" id="39_ct6ld"]
+[ext_resource type="Script" uid="uid://dp8ecir7am8fy" path="res://Scripts/Hangman.cs" id="40_p0ulb"]
+[ext_resource type="Texture2D" uid="uid://bnad5bp7mtchs" path="res://Sprites/Tr3/h/h_000.png" id="41_h8d1j"]
+[ext_resource type="Texture2D" uid="uid://2b3trxw1ixkb" path="res://Sprites/Tr3/h/h_001.png" id="42_hbvbp"]
+[ext_resource type="Texture2D" uid="uid://q313jkl62ftg" path="res://Sprites/Tr3/h/h_002.png" id="43_fl4mf"]
+[ext_resource type="Texture2D" uid="uid://ujwjmlhqryhl" path="res://Sprites/Tr3/h/h_003.png" id="44_wlvco"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a6ier"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_xmyeo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_as5k5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_p20t5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_bwh4p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rcjww"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_nqnwh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_wkwgh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2jyqk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2c3ao")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ggxt8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_2jkrb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_31p71")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_1oa3c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_h8je6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ytyyn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_o8i24")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_tfaxx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2xyqx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_khqoh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_aneuq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("19_8m0aj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_3upsa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_4iqay")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_rknwm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w2h2p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("23_nocf1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_d6unr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_f4e4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_lklh2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tm0ld"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("27_f47j3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_wqbl6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_1sp0f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_gt2kr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_edpsb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("31_ja6na")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_f5d8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_pis7p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_lvty6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_fsrcw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_rsjbp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ltkrf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_hfa5n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_16rgv")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1xwey"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("41_h8d1j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_hbvbp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_fl4mf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_wlvco")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Transisent1" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CoverTop" type="ColorRect" parent="CanvasLayer"]
+z_index = 1000
+custom_minimum_size = Vector2(0, 131)
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CoverBottom" type="ColorRect" parent="CanvasLayer"]
+z_index = 1000
+custom_minimum_size = Vector2(0, 131)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRectBlack" type="ColorRect" parent="CanvasLayer"]
+visible = false
+z_index = 1000
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Vignette" type="TextureRect" parent="CanvasLayer"]
+visible = false
+modulate = Color(1, 1, 1, 0.364706)
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_g21mw")
+
+[node name="VignetteSoft" type="TextureRect" parent="CanvasLayer"]
+visible = false
+modulate = Color(1, 1, 1, 0.364706)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_7lhv3")
+
+[node name="BG" type="AnimatedSprite2D" parent="."]
+z_index = -1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_a6ier")
+autoplay = "default"
+
+[node name="FG" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.592157)
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_rcjww")
+autoplay = "default"
+frame_progress = 0.506447
+
+[node name="a" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_ggxt8")
+autoplay = "default"
+
+[node name="a2" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_ytyyn")
+autoplay = "default"
+
+[node name="b" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_aneuq")
+autoplay = "default"
+
+[node name="b2" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_w2h2p")
+autoplay = "default"
+
+[node name="c" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_tm0ld")
+autoplay = "default"
+
+[node name="c3" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_edpsb")
+autoplay = "default"
+
+[node name="c2" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+
+[node name="Node2D" type="Node2D" parent="c2"]
+position = Vector2(-212, 17)
+scale = Vector2(0.8, 0.8)
+
+[node name="Hangman" type="Label" parent="c2/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.75
+offset_top = -212.5
+offset_right = 113.25
+offset_bottom = -162.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "To my dearest daughter,"
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman2" type="Label" parent="c2/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -527.0
+offset_top = -152.5
+offset_right = 970.0
+offset_bottom = -102.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "If you are reading this, you’ve found the frequency."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman3" type="Label" parent="c2/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.25
+offset_top = -95.0
+offset_right = 1479.75
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Don't worry about me; I am lost in the gap between time and stardust."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman4" type="Label" parent="c2/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -37.5
+offset_right = 1529.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Keep calling out into the deep—your signal is my only coordinate home."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman5" type="Label" parent="c2/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.25
+offset_top = 13.75
+offset_right = 666.75
+offset_bottom = 63.75
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "We will meet again in the transmission."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="c4" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+
+[node name="Node2D" type="Node2D" parent="c4"]
+position = Vector2(-212, 17)
+scale = Vector2(0.8, 0.8)
+
+[node name="Hangman" type="Label" parent="c4/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.75
+offset_top = -212.5
+offset_right = 113.25
+offset_bottom = -162.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "To my dearest daughter,"
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefg"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman2" type="Label" parent="c4/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -527.0
+offset_top = -152.5
+offset_right = 970.0
+offset_bottom = -102.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "If you are reading this, you’ve found the frequency."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefg"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman3" type="Label" parent="c4/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.25
+offset_top = -95.0
+offset_right = 1479.75
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Don't worry about me; I am lost in the gap between time and stardust."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefg"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman4" type="Label" parent="c4/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -37.5
+offset_right = 1529.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Keep calling out into the deep—your signal is my only coordinate home."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefg"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman5" type="Label" parent="c4/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.25
+offset_top = 13.75
+offset_right = 666.75
+offset_bottom = 63.75
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "We will meet again in the transmission."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefg"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="c5" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+
+[node name="Node2D" type="Node2D" parent="c5"]
+position = Vector2(-212, 17)
+scale = Vector2(0.8, 0.8)
+
+[node name="Hangman" type="Label" parent="c5/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.75
+offset_top = -212.5
+offset_right = 113.25
+offset_bottom = -162.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "To my dearest daughter,"
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmn"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman2" type="Label" parent="c5/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -527.0
+offset_top = -152.5
+offset_right = 970.0
+offset_bottom = -102.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "If you are reading this, you’ve found the frequency."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmn"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman3" type="Label" parent="c5/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.25
+offset_top = -95.0
+offset_right = 1479.75
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Don't worry about me; I am lost in the gap between time and stardust."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmn"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman4" type="Label" parent="c5/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -37.5
+offset_right = 1529.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Keep calling out into the deep—your signal is my only coordinate home."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmn"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman5" type="Label" parent="c5/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.25
+offset_top = 13.75
+offset_right = 666.75
+offset_bottom = 63.75
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "We will meet again in the transmission."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmn"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="c7" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+
+[node name="Node2D" type="Node2D" parent="c7"]
+position = Vector2(-212, 17)
+scale = Vector2(0.8, 0.8)
+
+[node name="Hangman" type="Label" parent="c7/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.75
+offset_top = -212.5
+offset_right = 113.25
+offset_bottom = -162.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "To my dearest daughter,"
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman2" type="Label" parent="c7/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -527.0
+offset_top = -152.5
+offset_right = 970.0
+offset_bottom = -102.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "If you are reading this, you’ve found the frequency."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman3" type="Label" parent="c7/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.25
+offset_top = -95.0
+offset_right = 1479.75
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Don't worry about me; I am lost in the gap between time and stardust."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman4" type="Label" parent="c7/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -37.5
+offset_right = 1529.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Keep calling out into the deep—your signal is my only coordinate home."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman5" type="Label" parent="c7/Node2D"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.25
+offset_top = 13.75
+offset_right = 666.75
+offset_bottom = 63.75
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "We will meet again in the transmission."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="c8" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_edpsb")
+autoplay = "default"
+
+[node name="c6" type="AnimatedSprite2D" parent="."]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_1xwey")
+autoplay = "default"
+frame_progress = 0.95041
+
+[node name="TransitionManager" type="Node2D" parent="."]
+script = ExtResource("31_f47j3")
+SequenceNodePaths = Array[NodePath]([NodePath("../a"), NodePath("../a2"), NodePath("../b"), NodePath("../b2"), NodePath("../c"), NodePath("../c3"), NodePath("../c2"), NodePath("../c4"), NodePath("../c5"), NodePath("../c7"), NodePath("../c8"), NodePath("../c6")])
+SequenceHoldSeconds = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0])
+Bgm = ExtResource("32_g21mw")
+
+[node name="KeyHint" parent="." instance=ExtResource("33_1sp0f")]
+modulate = Color(0, 0, 0, 0)
+position = Vector2(1808, 814)
+scale = Vector2(0.7, 0.7)

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://djxv7mpgyx0ed"]
+
+[ext_resource type="Texture2D" uid="uid://b88gjyfknqevp" path="res://Sprites/GeometricParticles/plus.png" id="1_h0sn7"]
+[ext_resource type="Script" uid="uid://68s6qdipvtgw" path="res://AutoRotate.cs" id="2_av6oo"]
+[ext_resource type="Texture2D" uid="uid://bq60f8yp0nf6e" path="res://Textures/light.tres" id="3_av6oo"]
+
+[node name="HintA" type="Sprite2D"]
+z_index = -12
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_h0sn7")
+script = ExtResource("2_av6oo")
+RotationSpeedMin = -1.0
+RotationSpeedMax = 1.0
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+energy = 0.6
+texture = ExtResource("3_av6oo")

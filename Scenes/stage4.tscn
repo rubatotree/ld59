@@ -1,0 +1,287 @@
+[gd_scene load_steps=37 format=3 uid="uid://dyn7ec41gm36v"]
+
+[ext_resource type="LabelSettings" uid="uid://nv7m2vy0k6jf" path="res://Fonts/LabelSettings/Hangman.tres" id="1_xubva"]
+[ext_resource type="Script" uid="uid://dp8ecir7am8fy" path="res://Scripts/Hangman.cs" id="2_watrh"]
+[ext_resource type="Script" uid="uid://dkt6c5k46jtc1" path="res://Scripts/ActHint.cs" id="5_hmuxg"]
+[ext_resource type="Texture2D" uid="uid://d2almdx6temgs" path="res://Sprites/keys/acthint1.png" id="6_u1v4k"]
+[ext_resource type="PackedScene" uid="uid://byot5o2nhi16f" path="res://Presets/keyhint.tscn" id="7_ida2v"]
+[ext_resource type="Texture2D" uid="uid://bnb4peich7qdh" path="res://Sprites/keys/acthint2.png" id="8_rvhrk"]
+[ext_resource type="Texture2D" uid="uid://b82yma4hvux5y" path="res://Sprites/keys/ax.png" id="9_tdwp3"]
+[ext_resource type="Texture2D" uid="uid://c7a7lxn4ym5iv" path="res://Textures/vignette.png" id="10_rw64r"]
+[ext_resource type="Texture2D" uid="uid://8enio2rnouyy" path="res://Textures/vignettesoft.png" id="11_46pyy"]
+[ext_resource type="Script" uid="uid://dxmr8afu4f4nr" path="res://Scripts/AudioManager.cs" id="12_lhhr8"]
+[ext_resource type="AudioStream" uid="uid://c8rj4jheky8v7" path="res://Audio/bgm/stage4/bg.ogg" id="13_377ii"]
+[ext_resource type="AudioStream" uid="uid://bn0affyb33xbw" path="res://Audio/bgm/stage4/bg_full.ogg" id="14_tgxqy"]
+[ext_resource type="AudioStream" uid="uid://c340ubitef8xy" path="res://Audio/bgm/stage4/glitch.ogg" id="15_ak2rl"]
+[ext_resource type="AudioStream" uid="uid://bf6v5kjwlrx6" path="res://Audio/bgm/stage4/glitch_full.ogg" id="16_jysgu"]
+[ext_resource type="AudioStream" uid="uid://260gewtvuyeo" path="res://Audio/bgm/stage4/level0.ogg" id="17_u6idi"]
+[ext_resource type="AudioStream" uid="uid://dibbmqp3qmmc1" path="res://Audio/bgm/stage4/level1.ogg" id="18_xubva"]
+[ext_resource type="AudioStream" uid="uid://bg356tyq5h7c5" path="res://Audio/fx/h1.wav" id="19_377ii"]
+[ext_resource type="AudioStream" uid="uid://b0y5i1xpr0hx" path="res://Audio/bgm/stage4/musicbox.ogg" id="19_watrh"]
+[ext_resource type="AudioStream" uid="uid://ua2djcexeith" path="res://Audio/fx/h5.wav" id="20_ak2rl"]
+[ext_resource type="AudioStream" uid="uid://fye0rg8ray8n" path="res://Audio/fx/h2.wav" id="25_feb2f"]
+[ext_resource type="AudioStream" uid="uid://nb3jay8kcs1t" path="res://Audio/fx/h3.wav" id="26_sex3y"]
+[ext_resource type="PackedScene" uid="uid://6ruvfu7g72ce" path="res://Presets/player.tscn" id="27_s1ysw"]
+[ext_resource type="PackedScene" uid="uid://dt2flyia55qv2" path="res://Presets/star_node.tscn" id="28_ttnl5"]
+[ext_resource type="Script" uid="uid://bgpk5gwj2tchp" path="res://Scripts/StageManager.cs" id="29_ievqn"]
+[ext_resource type="Script" uid="uid://dibkdc5jpd1pq" path="res://Scripts/DebugManager.cs" id="30_ahp8x"]
+[ext_resource type="PackedScene" uid="uid://b8fno8wvjiu7k" path="res://Presets/camera_2d.tscn" id="31_r3cyq"]
+[ext_resource type="Script" uid="uid://cdej4etf4yeph" path="res://Scripts/CameraManager.cs" id="32_hxrgi"]
+[ext_resource type="PackedScene" uid="uid://br2bpi1o0npid" path="res://Presets/signal_curve.tscn" id="33_b11hc"]
+[ext_resource type="Script" uid="uid://cbri5mj3ppc4u" path="res://Scripts/SignalCurve.cs" id="34_0ft2r"]
+[ext_resource type="Script" uid="uid://cybfmagr3mgll" path="res://Scripts/GuideCurve.cs" id="35_ptyfl"]
+[ext_resource type="Script" uid="uid://c3d22s456104" path="res://Scripts/ActionManager.cs" id="36_eg5h5"]
+[ext_resource type="AudioStream" uid="uid://ptsq804bjie7" path="res://Audio/fx/pick.wav" id="37_w0xst"]
+[ext_resource type="AudioStream" uid="uid://lawxrttxw7p5" path="res://Audio/fx/compl.wav" id="38_wep3o"]
+
+[sub_resource type="Curve2D" id="Curve2D_jut3y"]
+_data = {
+"points": PackedVector2Array(291.962, 156.839, -291.962, -156.839, 3642, -181, 439.576, -26.4102, -439.576, 26.4102, 1707, -618, 426.358, -111.933, -426.358, 111.933, 738, 168, 490.205, -41.1624, -490.205, 41.1624, -576, -112, 395.414, -337.073, -395.414, 337.073, -3111, 1804)
+}
+point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_s8vy0"]
+_data = {
+"points": PackedVector2Array(103.568, -307.253, -103.568, 307.253, 3628, -131, 501.984, -172.99, -501.984, 172.99, 2702, 1084, 271.907, 152.107, -271.907, -152.107, 1450, 942, 194.309, 188.703, -194.309, -188.703, 701, 313, 345.232, 157.411, -345.232, -157.411, -202, -95, 1038.09, -15.2739, -1038.09, 15.2739, -1987, -661, 405.285, 16.501, -405.285, -16.501, -4093, 14, 87.6709, 470.569, -87.6709, -470.569, -4886, -1589)
+}
+point_count = 8
+
+[sub_resource type="Curve2D" id="Curve2D_nwwfm"]
+_data = {
+"points": PackedVector2Array(222.738, -90.2012, -222.738, 90.2012, 3765, -210, 337.946, 139.516, -337.946, -139.516, 2813, 39, 289.499, -68.3082, -289.499, 68.3082, 1729, 222, 486.097, -76.8997, -486.097, 76.8997, 796, 285, 470.482, -20.4048, -470.482, 20.4048, -545, 769, 761.144, -80.6547, -761.144, 80.6547, -2775, 345, 440.432, -119.638, -440.432, 119.638, -5318, 1108)
+}
+point_count = 7
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ColorRectBlack" type="ColorRect" parent="CanvasLayer"]
+z_index = 1000
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+z_index = 2000
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Hangman" type="Label" parent="CanvasLayer/Control" node_paths=PackedStringArray("StageManagerInst")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -422.5
+offset_top = 273.0
+offset_right = 422.5
+offset_bottom = 323.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Don't stop, I'm still listening."
+label_settings = ExtResource("1_xubva")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_watrh")
+StageManagerInst = NodePath("../../../StageManager")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="ActHint" type="Node2D" parent="CanvasLayer/Control"]
+modulate = Color(1, 1, 1, 0)
+script = ExtResource("5_hmuxg")
+
+[node name="Keyboard" type="Sprite2D" parent="CanvasLayer/Control/ActHint"]
+position = Vector2(231, 923)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_u1v4k")
+
+[node name="A" parent="CanvasLayer/Control/ActHint/Keyboard" instance=ExtResource("7_ida2v")]
+position = Vector2(-152, -136)
+scale = Vector2(1, 1)
+
+[node name="B" parent="CanvasLayer/Control/ActHint/Keyboard" instance=ExtResource("7_ida2v")]
+position = Vector2(-4, -136)
+scale = Vector2(1, 1)
+KeyType = 1
+
+[node name="C" parent="CanvasLayer/Control/ActHint/Keyboard" instance=ExtResource("7_ida2v")]
+position = Vector2(148, -136)
+scale = Vector2(1, 1)
+KeyType = 2
+
+[node name="Joycon" type="Sprite2D" parent="CanvasLayer/Control/ActHint"]
+position = Vector2(1697, 916)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_rvhrk")
+
+[node name="C" parent="CanvasLayer/Control/ActHint/Joycon" instance=ExtResource("7_ida2v")]
+position = Vector2(-210, -114)
+scale = Vector2(1, 1)
+texture = ExtResource("9_tdwp3")
+KeyType = 2
+
+[node name="B" parent="CanvasLayer/Control/ActHint/Joycon" instance=ExtResource("7_ida2v")]
+position = Vector2(-90, -2)
+scale = Vector2(1, 1)
+texture = ExtResource("9_tdwp3")
+KeyType = 1
+
+[node name="A" parent="CanvasLayer/Control/ActHint/Joycon" instance=ExtResource("7_ida2v")]
+position = Vector2(-212, 104)
+scale = Vector2(1, 1)
+texture = ExtResource("9_tdwp3")
+
+[node name="Vignette" type="TextureRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.364706)
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("10_rw64r")
+
+[node name="VignetteSoft" type="TextureRect" parent="CanvasLayer"]
+modulate = Color(1, 1, 1, 0.364706)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("11_46pyy")
+
+[node name="AudioManager" type="Node2D" parent="."]
+position = Vector2(0, -16)
+scale = Vector2(1.0217, 1.0217)
+script = ExtResource("12_lhhr8")
+BackgroundNormalBgm = ExtResource("13_377ii")
+BackgroundFullBgm = ExtResource("14_tgxqy")
+GlitchNormalBgm = ExtResource("15_ak2rl")
+GlitchFullBgm = ExtResource("16_jysgu")
+InteractionBgmByLevel = Array[AudioStream]([ExtResource("17_u6idi"), ExtResource("18_xubva")])
+MusicboxBgm = ExtResource("19_watrh")
+FxAByLevel = Array[AudioStream]([ExtResource("20_ak2rl"), ExtResource("19_377ii")])
+FxBByLevel = Array[AudioStream]([null, ExtResource("25_feb2f")])
+FxCByLevel = Array[AudioStream]([null, ExtResource("26_sex3y")])
+BgmBusMix = 0.0
+InteractionLevel = 1.0
+LowPassMix = 0.0
+
+[node name="Player" parent="." instance=ExtResource("27_s1ysw")]
+position = Vector2(-2497, 340)
+rotation = 0.0542335
+
+[node name="StarNode" parent="." instance=ExtResource("28_ttnl5")]
+position = Vector2(-494, 730)
+OrbitRotateSpeed = 0.1
+OrbitClockwise = false
+CompleteOrbitPath = NodePath("CompleteOrbit")
+ActionABeats = Array[float]([6.0])
+HideHint1 = true
+HideHint2 = true
+HideHint2Window = 2.0
+triggerActHint = true
+
+[node name="StarNode2" parent="." instance=ExtResource("28_ttnl5")]
+position = Vector2(2015, 122)
+CompleteOrbitPath = NodePath("CompleteOrbit")
+ActionABeats = Array[float]([4.5])
+ActionBBeats = Array[float]([5.0])
+ActionCBeats = Array[float]([6.0])
+HideHint1 = true
+HideHint2 = true
+HideHint2Window = 2.0
+triggerActHint = true
+LevelIndex = 1
+
+[node name="StageManager" type="Node2D" parent="."]
+script = ExtResource("29_ievqn")
+BackgroundColor = Color(0.1512, 0.171, 0.27, 1)
+BPM = 108.0
+Signature = 7
+LevelNum = 2
+BarPerLevel = 2
+LevelCompleted = Array[bool]([false, false])
+LevelUnlockedLetters = Array[String](["loteng", "spmid"])
+NextScene = "uid://waopor6n8otx"
+
+[node name="DebugManager" type="Node2D" parent="."]
+script = ExtResource("30_ahp8x")
+DebugEnabled = false
+
+[node name="Camera2D" parent="." instance=ExtResource("31_r3cyq")]
+
+[node name="Pivot" type="Node2D" parent="."]
+position = Vector2(557, 374)
+
+[node name="CameraManager" type="Node2D" parent="." node_paths=PackedStringArray("Pivot", "camera", "player", "transition")]
+script = ExtResource("32_hxrgi")
+Pivot = NodePath("../Pivot")
+camera = NodePath("../Camera2D")
+player = NodePath("../Player")
+transition = NodePath("../CanvasLayer/ColorRectBlack")
+MaxCameraDist = 3000.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.3456, 0.39488, 0.48, 1)
+
+[node name="SignalCurve3" parent="." instance=ExtResource("33_b11hc")]
+modulate = Color(1, 1, 1, 0.427451)
+curve = SubResource("Curve2D_jut3y")
+LowFrequencyAmplitudeScale = 1.4
+WhiteNoiseAmplitude = 50.0
+VariationSeed = 13544
+
+[node name="SignalCurve2" type="Path2D" parent="."]
+modulate = Color(0.65, 0.65, 0.65, 1)
+z_index = -20
+curve = SubResource("Curve2D_s8vy0")
+script = ExtResource("34_0ft2r")
+WaveLength = 302.8
+WaveSpeed = 5.295
+LowFrequencyAmplitudeScale = 2.0
+WhiteNoiseAmplitude = 75.15
+WhiteNoiseSharpness = 2.769
+WhiteNoiseLayer3WavelengthScale = 0.5
+WhiteNoiseLayer4Weight = 0.5
+VariationSeed = 99
+
+[node name="GuideCurve" type="Path2D" parent="."]
+modulate = Color(0.883, 0.87, 1, 1)
+light_mask = 524288
+visibility_layer = 3
+z_index = -9
+curve = SubResource("Curve2D_nwwfm")
+script = ExtResource("35_ptyfl")
+LineWidth = 2.0
+SegmentLength = 3.0
+FlowColorA = Color(1, 1, 1, 0.278431)
+FlowColorB = Color(1, 1, 1, 0.788235)
+FlowAlpha = 1.0
+FlowSpeed = 0.18
+FlowStops = 1024
+FlowBandFrequency = 4.0
+FlowPulseStrength = 1.38
+NearDistance = 300.0
+NearBrightnessMultiplier = 0.02
+FarBrightnessMultiplier = 1.0
+
+[node name="ActionManager" type="Node2D" parent="."]
+script = ExtResource("36_eg5h5")
+LetterPickupFx = ExtResource("37_w0xst")
+CompleteStarFx = ExtResource("38_wep3o")
+
+[node name="PlayerLimit" type="ReferenceRect" parent="."]
+offset_left = -3038.0
+offset_top = -873.0
+offset_right = 4231.0
+offset_bottom = 1512.0

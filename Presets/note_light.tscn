@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpw7nosv1433t"]
+
+[ext_resource type="Texture2D" uid="uid://bq60f8yp0nf6e" path="res://Textures/light.tres" id="1_atpvi"]
+
+[node name="NoteLight" type="PointLight2D"]
+scale = Vector2(0.3, 0.3)
+energy = 1.5
+texture = ExtResource("1_atpvi")

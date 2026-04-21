@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="LD59"
-run/main_scene="uid://dsq505r0ufc8c"
+run/main_scene="uid://1q3f1bxgxhcp"
 config/features=PackedStringArray("4.4", "C#", "Forward Plus")
 boot_splash/show_image=false
 boot_splash/fullsize=false
@@ -26,7 +26,7 @@ GlobalManager="*res://Scripts/GlobalManager.cs"
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=3
+window/size/mode=4
 window/size/resizable=false
 window/stretch/mode="viewport"
 

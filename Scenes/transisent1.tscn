@@ -156,7 +156,7 @@ animations = [{
 
 [node name="CoverTop" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
@@ -164,7 +164,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="CoverBottom" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0

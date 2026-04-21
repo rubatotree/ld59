@@ -1,4 +1,4 @@
-[gd_scene load_steps=58 format=3 uid="uid://waopor6n8otx"]
+[gd_scene load_steps=59 format=3 uid="uid://waopor6n8otx"]
 
 [ext_resource type="Texture2D" uid="uid://c7a7lxn4ym5iv" path="res://Textures/vignette.png" id="1_g21mw"]
 [ext_resource type="Texture2D" uid="uid://8enio2rnouyy" path="res://Textures/vignettesoft.png" id="2_7lhv3"]
@@ -43,6 +43,7 @@
 [ext_resource type="Texture2D" uid="uid://qpmnfgcs8woo" path="res://Sprites/Tr3/f/f_003.png" id="38_16rgv"]
 [ext_resource type="LabelSettings" uid="uid://nv7m2vy0k6jf" path="res://Fonts/LabelSettings/Hangman.tres" id="39_ct6ld"]
 [ext_resource type="Script" uid="uid://dp8ecir7am8fy" path="res://Scripts/Hangman.cs" id="40_p0ulb"]
+[ext_resource type="Script" uid="uid://pytsp0lpo8j1" path="res://Scripts/BindAlpha.cs" id="41_31p71"]
 [ext_resource type="Texture2D" uid="uid://bnad5bp7mtchs" path="res://Sprites/Tr3/h/h_000.png" id="41_h8d1j"]
 [ext_resource type="Texture2D" uid="uid://2b3trxw1ixkb" path="res://Sprites/Tr3/h/h_001.png" id="42_hbvbp"]
 [ext_resource type="Texture2D" uid="uid://q313jkl62ftg" path="res://Sprites/Tr3/h/h_002.png" id="43_fl4mf"]
@@ -254,7 +255,7 @@ animations = [{
 
 [node name="CoverTop" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
@@ -262,7 +263,7 @@ color = Color(0, 0, 0, 1)
 
 [node name="CoverBottom" type="ColorRect" parent="CanvasLayer"]
 z_index = 1000
-custom_minimum_size = Vector2(0, 131)
+custom_minimum_size = Vector2(0, 133)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -346,17 +347,11 @@ position = Vector2(960, 540)
 sprite_frames = SubResource("SpriteFrames_edpsb")
 autoplay = "default"
 
-[node name="c2" type="AnimatedSprite2D" parent="."]
-z_index = 1000
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
-autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c2"]
-position = Vector2(-212, 17)
+[node name="Node2D" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
 scale = Vector2(0.8, 0.8)
 
-[node name="Hangman" type="Label" parent="c2/Node2D"]
+[node name="Hangman" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -377,6 +372,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -385,7 +381,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c2/Node2D"]
+[node name="Hangman2" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -406,6 +402,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -414,7 +411,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c2/Node2D"]
+[node name="Hangman3" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -435,6 +432,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -443,7 +441,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c2/Node2D"]
+[node name="Hangman4" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -464,6 +462,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -472,7 +471,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c2/Node2D"]
+[node name="Hangman5" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -493,6 +492,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -501,17 +501,11 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="c4" type="AnimatedSprite2D" parent="."]
-z_index = 1000
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
-autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c4"]
-position = Vector2(-212, 17)
+[node name="Node2D2" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
 scale = Vector2(0.8, 0.8)
 
-[node name="Hangman" type="Label" parent="c4/Node2D"]
+[node name="Hangman" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -532,6 +526,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -541,7 +536,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c4/Node2D"]
+[node name="Hangman2" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -562,6 +557,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -571,7 +567,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c4/Node2D"]
+[node name="Hangman3" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -592,6 +588,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -601,7 +598,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c4/Node2D"]
+[node name="Hangman4" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -622,6 +619,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -631,7 +629,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c4/Node2D"]
+[node name="Hangman5" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -652,6 +650,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -661,17 +660,11 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="c5" type="AnimatedSprite2D" parent="."]
-z_index = 1000
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
-autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c5"]
-position = Vector2(-212, 17)
+[node name="Node2D3" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
 scale = Vector2(0.8, 0.8)
 
-[node name="Hangman" type="Label" parent="c5/Node2D"]
+[node name="Hangman" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -692,6 +685,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -701,7 +695,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c5/Node2D"]
+[node name="Hangman2" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -722,6 +716,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -731,7 +726,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c5/Node2D"]
+[node name="Hangman3" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -752,6 +747,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -761,7 +757,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c5/Node2D"]
+[node name="Hangman4" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -782,6 +778,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -791,7 +788,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c5/Node2D"]
+[node name="Hangman5" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -812,6 +809,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -821,17 +819,11 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="c7" type="AnimatedSprite2D" parent="."]
-z_index = 1000
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
-autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c7"]
-position = Vector2(-212, 17)
+[node name="Node2D4" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
 scale = Vector2(0.8, 0.8)
 
-[node name="Hangman" type="Label" parent="c7/Node2D"]
+[node name="Hangman" type="Label" parent="Node2D4"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -852,6 +844,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
@@ -861,7 +854,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c7/Node2D"]
+[node name="Hangman2" type="Label" parent="Node2D4"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -882,6 +875,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
@@ -891,7 +885,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c7/Node2D"]
+[node name="Hangman3" type="Label" parent="Node2D4"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -912,6 +906,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
@@ -921,7 +916,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c7/Node2D"]
+[node name="Hangman4" type="Label" parent="Node2D4"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -942,6 +937,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
@@ -951,7 +947,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c7/Node2D"]
+[node name="Hangman5" type="Label" parent="Node2D4"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -972,6 +968,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
@@ -980,6 +977,38 @@ MaskGap = 3.0
 MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
+
+[node name="c2" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+script = ExtResource("41_31p71")
+BindTarget = NodePath("../Node2D")
+
+[node name="c4" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+script = ExtResource("41_31p71")
+BindTarget = NodePath("../Node2D2")
+
+[node name="c5" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+script = ExtResource("41_31p71")
+BindTarget = NodePath("../Node2D3")
+
+[node name="c7" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+script = ExtResource("41_31p71")
+BindTarget = NodePath("../Node2D4")
 
 [node name="c8" type="AnimatedSprite2D" parent="."]
 z_index = 1000
@@ -997,7 +1026,7 @@ frame_progress = 0.95041
 [node name="TransitionManager" type="Node2D" parent="."]
 script = ExtResource("31_f47j3")
 SequenceNodePaths = Array[NodePath]([NodePath("../a"), NodePath("../a2"), NodePath("../b"), NodePath("../b2"), NodePath("../c"), NodePath("../c3"), NodePath("../c2"), NodePath("../c4"), NodePath("../c5"), NodePath("../c7"), NodePath("../c8"), NodePath("../c6")])
-SequenceHoldSeconds = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 2.0, 2.0, 0.0, 0.0, 0.0])
+SequenceHoldSeconds = Array[float]([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5, 1.5, 1.5, 0.0, 0.0, 0.0])
 Bgm = ExtResource("32_g21mw")
 
 [node name="KeyHint" parent="." instance=ExtResource("33_1sp0f")]

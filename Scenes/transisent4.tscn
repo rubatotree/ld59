@@ -1,4 +1,4 @@
-[gd_scene load_steps=64 format=3 uid="uid://waopor6n8otx"]
+[gd_scene load_steps=65 format=3 uid="uid://waopor6n8otx"]
 
 [ext_resource type="Texture2D" uid="uid://c7a7lxn4ym5iv" path="res://Textures/vignette.png" id="1_g21mw"]
 [ext_resource type="Texture2D" uid="uid://8enio2rnouyy" path="res://Textures/vignettesoft.png" id="2_7lhv3"]
@@ -45,6 +45,7 @@
 [ext_resource type="Script" uid="uid://dp8ecir7am8fy" path="res://Scripts/Hangman.cs" id="40_p0ulb"]
 [ext_resource type="Texture2D" uid="uid://bnad5bp7mtchs" path="res://Sprites/Tr3/h/h_000.png" id="41_h8d1j"]
 [ext_resource type="Texture2D" uid="uid://t3y11hghqcaj" path="res://Sprites/Tr3/f3/f3_000.png" id="41_o8i24"]
+[ext_resource type="Script" uid="uid://df4gnovhb3yph" path="res://Scripts/BindAlpha.cs" id="41_tfaxx"]
 [ext_resource type="Texture2D" uid="uid://2b3trxw1ixkb" path="res://Sprites/Tr3/h/h_001.png" id="42_hbvbp"]
 [ext_resource type="Texture2D" uid="uid://cu18vetv37dcq" path="res://Sprites/Tr3/f3/f3_001.png" id="42_tfaxx"]
 [ext_resource type="Texture2D" uid="uid://sln3hgn5cgyi" path="res://Sprites/Tr3/f3/f3_002.png" id="43_2xyqx"]
@@ -390,17 +391,11 @@ position = Vector2(960, 540)
 sprite_frames = SubResource("SpriteFrames_edpsb")
 autoplay = "default"
 
-[node name="c2" type="AnimatedSprite2D" parent="."]
-z_index = 1000
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
-autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c2"]
-position = Vector2(-212, 17)
+[node name="Node2D" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
 scale = Vector2(0.8, 0.8)
 
-[node name="Hangman" type="Label" parent="c2/Node2D"]
+[node name="Hangman" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -421,6 +416,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -429,7 +425,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c2/Node2D"]
+[node name="Hangman2" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -450,6 +446,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -458,7 +455,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c2/Node2D"]
+[node name="Hangman3" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -479,6 +476,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -487,7 +485,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c2/Node2D"]
+[node name="Hangman4" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -508,6 +506,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -516,7 +515,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c2/Node2D"]
+[node name="Hangman5" type="Label" parent="Node2D"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -537,6 +536,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -545,17 +545,11 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="c4" type="AnimatedSprite2D" parent="."]
-z_index = 1000
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
-autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c4"]
-position = Vector2(-212, 17)
+[node name="Node2D2" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
 scale = Vector2(0.8, 0.8)
 
-[node name="Hangman" type="Label" parent="c4/Node2D"]
+[node name="Hangman" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -576,6 +570,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -585,7 +580,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c4/Node2D"]
+[node name="Hangman2" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -606,6 +601,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -615,7 +611,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c4/Node2D"]
+[node name="Hangman3" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -636,6 +632,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -645,7 +642,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c4/Node2D"]
+[node name="Hangman4" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -666,6 +663,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -675,7 +673,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c4/Node2D"]
+[node name="Hangman5" type="Label" parent="Node2D2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -696,6 +694,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefg"
@@ -705,17 +704,11 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="c5" type="AnimatedSprite2D" parent="."]
-z_index = 1000
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_fsrcw")
-autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c5"]
-position = Vector2(-212, 17)
+[node name="Node2D3" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
 scale = Vector2(0.8, 0.8)
 
-[node name="Hangman" type="Label" parent="c5/Node2D"]
+[node name="Hangman" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -736,6 +729,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -745,7 +739,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c5/Node2D"]
+[node name="Hangman2" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -766,6 +760,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -775,7 +770,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c5/Node2D"]
+[node name="Hangman3" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -796,6 +791,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -805,7 +801,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c5/Node2D"]
+[node name="Hangman4" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -826,6 +822,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -835,7 +832,7 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c5/Node2D"]
+[node name="Hangman5" type="Label" parent="Node2D3"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
@@ -856,6 +853,7 @@ script = ExtResource("40_p0ulb")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 ForceUncoverLetters = "abcdefghijklmn"
@@ -865,325 +863,363 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="c7" type="AnimatedSprite2D" parent="."]
+[node name="Node2D4" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
+scale = Vector2(0.8, 0.8)
+
+[node name="Hangman" type="Label" parent="Node2D4"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.75
+offset_top = -212.5
+offset_right = 113.25
+offset_bottom = -162.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "To my dearest daughter,"
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman2" type="Label" parent="Node2D4"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -527.0
+offset_top = -152.5
+offset_right = 970.0
+offset_bottom = -102.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "If you are reading this, you’ve found the frequency."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman3" type="Label" parent="Node2D4"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.25
+offset_top = -95.0
+offset_right = 1479.75
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Don't worry about me; I am lost in the gap between time and stardust."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman4" type="Label" parent="Node2D4"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -37.5
+offset_right = 1529.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Keep calling out into the deep—your signal is my only coordinate home."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman5" type="Label" parent="Node2D4"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.25
+offset_top = 20.0
+offset_right = 666.75
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "We will meet again in the transmission."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D5" type="CanvasGroup" parent="."]
+position = Vector2(748, 557)
+scale = Vector2(0.8, 0.8)
+
+[node name="Hangman" type="Label" parent="Node2D5"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -548.75
+offset_top = -212.5
+offset_right = 113.25
+offset_bottom = -162.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "To my dearest daughter,"
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman2" type="Label" parent="Node2D5"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -527.0
+offset_top = -152.5
+offset_right = 970.0
+offset_bottom = -102.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "If you are reading this, you’ve found the frequency."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman3" type="Label" parent="Node2D5"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -506.25
+offset_top = -95.0
+offset_right = 1479.75
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Don't worry about me; I am lost in the gap between time and stardust."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman4" type="Label" parent="Node2D5"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -485.0
+offset_top = -37.5
+offset_right = 1529.0
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "Keep calling out into the deep—your signal is my only coordinate home."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="Hangman5" type="Label" parent="Node2D5"]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -456.25
+offset_top = 20.0
+offset_right = 666.75
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+text = "We will meet again in the transmission."
+label_settings = ExtResource("39_ct6ld")
+vertical_alignment = 1
+script = ExtResource("40_p0ulb")
+PlayerPath = NodePath("")
+ActionManagerPath = NodePath("")
+CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../..")
+SignalCurveFadeInSeconds = 0.6
+SignalCurveFadeOutSeconds = 0.6
+ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
+SampleSeed = 13536
+MaskGap = 3.0
+MaskGapJitter = 1.0
+LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="c2" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+script = ExtResource("41_tfaxx")
+BindTarget = NodePath("../Node2D")
+
+[node name="c4" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+script = ExtResource("41_tfaxx")
+BindTarget = NodePath("../Node2D2")
+
+[node name="c5" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
+z_index = 1000
+position = Vector2(960, 540)
+sprite_frames = SubResource("SpriteFrames_fsrcw")
+autoplay = "default"
+script = ExtResource("41_tfaxx")
+BindTarget = NodePath("../Node2D3")
+
+[node name="c7" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
 z_index = 1000
 position = Vector2(960, 540)
 sprite_frames = SubResource("SpriteFrames_o8i24")
 autoplay = "default"
+script = ExtResource("41_tfaxx")
+BindTarget = NodePath("../Node2D4")
 
-[node name="Node2D" type="Node2D" parent="c7"]
-position = Vector2(-212, 17)
-scale = Vector2(0.8, 0.8)
-
-[node name="Hangman" type="Label" parent="c7/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -548.75
-offset_top = -212.5
-offset_right = 113.25
-offset_bottom = -162.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "To my dearest daughter,"
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman2" type="Label" parent="c7/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -527.0
-offset_top = -152.5
-offset_right = 970.0
-offset_bottom = -102.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "If you are reading this, you’ve found the frequency."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman3" type="Label" parent="c7/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -506.25
-offset_top = -95.0
-offset_right = 1479.75
-offset_bottom = -45.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "Don't worry about me; I am lost in the gap between time and stardust."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman4" type="Label" parent="c7/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -485.0
-offset_top = -37.5
-offset_right = 1529.0
-offset_bottom = 12.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "Keep calling out into the deep—your signal is my only coordinate home."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman5" type="Label" parent="c7/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -456.25
-offset_top = 20.0
-offset_right = 666.75
-offset_bottom = 70.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "We will meet again in the transmission."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="c9" type="AnimatedSprite2D" parent="."]
+[node name="c9" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
 z_index = 1000
 position = Vector2(960, 540)
 sprite_frames = SubResource("SpriteFrames_8m0aj")
 autoplay = "default"
-
-[node name="Node2D" type="Node2D" parent="c9"]
-position = Vector2(-212, 17)
-scale = Vector2(0.8, 0.8)
-
-[node name="Hangman" type="Label" parent="c9/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -548.75
-offset_top = -212.5
-offset_right = 113.25
-offset_bottom = -162.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "To my dearest daughter,"
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman2" type="Label" parent="c9/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -527.0
-offset_top = -152.5
-offset_right = 970.0
-offset_bottom = -102.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "If you are reading this, you’ve found the frequency."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman3" type="Label" parent="c9/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -506.25
-offset_top = -95.0
-offset_right = 1479.75
-offset_bottom = -45.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "Don't worry about me; I am lost in the gap between time and stardust."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman4" type="Label" parent="c9/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -485.0
-offset_top = -37.5
-offset_right = 1529.0
-offset_bottom = 12.5
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "Keep calling out into the deep—your signal is my only coordinate home."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
-
-[node name="Hangman5" type="Label" parent="c9/Node2D"]
-modulate = Color(0, 0, 0, 1)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -456.25
-offset_top = 20.0
-offset_right = 666.75
-offset_bottom = 70.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(0.8, 0.8)
-text = "We will meet again in the transmission."
-label_settings = ExtResource("39_ct6ld")
-vertical_alignment = 1
-script = ExtResource("40_p0ulb")
-PlayerPath = NodePath("")
-ActionManagerPath = NodePath("")
-CameraManagerPath = NodePath("")
-SignalCurveFadeInSeconds = 0.6
-SignalCurveFadeOutSeconds = 0.6
-ForceUncoverLetters = "abcdefghijklmnopqrstuvwxyz"
-SampleSeed = 13536
-MaskGap = 3.0
-MaskGapJitter = 1.0
-LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
-metadata/_edit_use_anchors_ = true
+script = ExtResource("41_tfaxx")
+BindTarget = NodePath("../Node2D5")
 
 [node name="c8" type="AnimatedSprite2D" parent="."]
 z_index = 1000

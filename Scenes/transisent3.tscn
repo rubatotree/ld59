@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3 uid="uid://cjhvgv4g0xmg3"]
+[gd_scene load_steps=49 format=3 uid="uid://cjhvgv4g0xmg3"]
 
 [ext_resource type="Texture2D" uid="uid://c7a7lxn4ym5iv" path="res://Textures/vignette.png" id="1_tgrw4"]
 [ext_resource type="Texture2D" uid="uid://8enio2rnouyy" path="res://Textures/vignettesoft.png" id="2_osmvy"]
@@ -39,6 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://byot5o2nhi16f" path="res://Presets/keyhint.tscn" id="33_6c47u"]
 [ext_resource type="Texture2D" uid="uid://22ymjgjg4qo5" path="res://Sprites/Tr3/f2/f2_002.png" id="33_wijik"]
 [ext_resource type="Texture2D" uid="uid://euxung8tn0b5" path="res://Sprites/Tr3/f2/f2_003.png" id="34_bl1f5"]
+[ext_resource type="Script" uid="uid://df4gnovhb3yph" path="res://Scripts/BindAlpha.cs" id="35_e0hxe"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_a6ier"]
 animations = [{
@@ -293,27 +294,27 @@ position = Vector2(960, 540)
 sprite_frames = SubResource("SpriteFrames_1eqin")
 autoplay = "default"
 
-[node name="c2" type="AnimatedSprite2D" parent="."]
+[node name="c2" type="AnimatedSprite2D" parent="." node_paths=PackedStringArray("BindTarget")]
 z_index = 1000
 position = Vector2(960, 540)
 sprite_frames = SubResource("SpriteFrames_f12cw")
 autoplay = "default"
+script = ExtResource("35_e0hxe")
+BindTarget = NodePath("../CanvasGroup2")
 
-[node name="Node2D" type="Node2D" parent="c2"]
-position = Vector2(-212, 17)
-scale = Vector2(0.8, 0.8)
+[node name="CanvasGroup2" type="CanvasGroup" parent="."]
 
-[node name="Hangman" type="Label" parent="c2/Node2D"]
+[node name="Hangman" type="Label" parent="CanvasGroup2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -548.75
-offset_top = -212.5
-offset_right = 113.25
-offset_bottom = -162.5
+offset_left = 309.0
+offset_top = 387.0
+offset_right = 971.0
+offset_bottom = 437.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -324,6 +325,7 @@ script = ExtResource("4_qt405")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../../../../root/@EditorNode@21298/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11479/@VSplitContainer@11131/@HSplitContainer@11133/@HSplitContainer@11135/@Control@11136/@SubViewportContainer@11137/@SubViewport@11138/Transisent2")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -332,17 +334,17 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman2" type="Label" parent="c2/Node2D"]
+[node name="Hangman2" type="Label" parent="CanvasGroup2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -527.0
-offset_top = -152.5
-offset_right = 970.0
-offset_bottom = -102.5
+offset_left = 326.4
+offset_top = 435.0
+offset_right = 1823.4
+offset_bottom = 485.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -353,6 +355,7 @@ script = ExtResource("4_qt405")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../../../../root/@EditorNode@21298/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11479/@VSplitContainer@11131/@HSplitContainer@11133/@HSplitContainer@11135/@Control@11136/@SubViewportContainer@11137/@SubViewport@11138/Transisent2")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -361,17 +364,17 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman3" type="Label" parent="c2/Node2D"]
+[node name="Hangman3" type="Label" parent="CanvasGroup2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -506.25
-offset_top = -95.0
-offset_right = 1479.75
-offset_bottom = -45.0
+offset_left = 343.0
+offset_top = 481.0
+offset_right = 2329.0
+offset_bottom = 531.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -382,6 +385,7 @@ script = ExtResource("4_qt405")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../../../../root/@EditorNode@21298/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11479/@VSplitContainer@11131/@HSplitContainer@11133/@HSplitContainer@11135/@Control@11136/@SubViewportContainer@11137/@SubViewport@11138/Transisent2")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -390,17 +394,17 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman4" type="Label" parent="c2/Node2D"]
+[node name="Hangman4" type="Label" parent="CanvasGroup2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -485.0
-offset_top = -37.5
-offset_right = 1529.0
-offset_bottom = 12.5
+offset_left = 360.0
+offset_top = 527.0
+offset_right = 2374.0
+offset_bottom = 577.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -411,6 +415,7 @@ script = ExtResource("4_qt405")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../../../../root/@EditorNode@21298/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11479/@VSplitContainer@11131/@HSplitContainer@11133/@HSplitContainer@11135/@Control@11136/@SubViewportContainer@11137/@SubViewport@11138/Transisent2")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
@@ -419,17 +424,17 @@ MaskGapJitter = 1.0
 LetterReveal = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 metadata/_edit_use_anchors_ = true
 
-[node name="Hangman5" type="Label" parent="c2/Node2D"]
+[node name="Hangman5" type="Label" parent="CanvasGroup2"]
 modulate = Color(0, 0, 0, 1)
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -456.25
-offset_top = 20.0
-offset_right = 666.75
-offset_bottom = 70.0
+offset_left = 383.0
+offset_top = 573.0
+offset_right = 1506.0
+offset_bottom = 623.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 0.8)
@@ -440,6 +445,7 @@ script = ExtResource("4_qt405")
 PlayerPath = NodePath("")
 ActionManagerPath = NodePath("")
 CameraManagerPath = NodePath("")
+HangmanLetterParentPath = NodePath("../../../../root/@EditorNode@21298/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11479/@VSplitContainer@11131/@HSplitContainer@11133/@HSplitContainer@11135/@Control@11136/@SubViewportContainer@11137/@SubViewport@11138/Transisent2")
 SignalCurveFadeInSeconds = 0.6
 SignalCurveFadeOutSeconds = 0.6
 SampleSeed = 13536
